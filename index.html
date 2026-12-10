@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HemaLearn – Hematology App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">🩸 HemaLearn</div>
+    <p>Hematology learning and laboratory reference mini-app</p>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="cbc">CBC Reference</button>
+    <button class="tab" data-tab="smear">Blood Smear Guide</button>
+    <button class="tab" data-tab="quiz">Quick Quiz</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="panel active">
+      <h1>Welcome to Hematology</h1>
+      <p class="intro">A simple study companion for Medical Laboratory Technology students.</p>
+      <div class="cards">
+        <article class="card"><span class="emoji">🔬</span><h2>CBC reference</h2><p>Review commonly used adult reference intervals.</p></article>
+        <article class="card"><span class="emoji">🧫</span><h2>Blood smear</h2><p>Learn the basic appearance of blood cells.</p></article>
+        <article class="card"><span class="emoji">📝</span><h2>Practice quiz</h2><p>Test your understanding with short questions.</p></article>
+      </div>
+      <div class="notice"><strong>Important:</strong> This app is for education only. It does not diagnose disease or replace a laboratory's validated procedures, local reference intervals, or a qualified professional's interpretation.</div>
+    </section>
+
+    <section id="cbc" class="panel">
+      <h1>Adult CBC Reference Intervals</h1>
+      <p class="muted">Illustrative ranges only. Values vary by laboratory, method, age, pregnancy status, and population.</p>
+      <input id="cbcSearch" class="search" type="search" placeholder="Search parameter (e.g. haemoglobin)" />
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parameter</th><th>Typical adult reference interval</th><th>Unit</th></tr></thead>
+          <tbody id="cbcRows">
+            <tr><td>Haemoglobin – adult male</td><td>13.5–17.5</td><td>g/dL</td></tr>
+            <tr><td>Haemoglobin – adult female</td><td>12.0–15.5</td><td>g/dL</td></tr>
+            <tr><td>RBC count – adult male</td><td>4.5–5.9</td><td>million/µL</td></tr>
+            <tr><td>RBC count – adult female</td><td>4.1–5.1</td><td>million/µL</td></tr>
+            <tr><td>Total WBC count</td><td>4.0–11.0</td><td>×10³/µL</td></tr>
+            <tr><td>Platelet count</td><td>150–450</td><td>×10³/µL</td></tr>
+            <tr><td>Haematocrit – adult male</td><td>41–53</td><td>%</td></tr>
+            <tr><td>Haematocrit – adult female</td><td>36–46</td><td>%</td></tr>
+            <tr><td>MCV</td><td>80–100</td><td>fL</td></tr>
+            <tr><td>MCH</td><td>27–33</td><td>pg</td></tr>
+            <tr><td>MCHC</td><td>32–36</td><td>g/dL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="smear" class="panel">
+      <h1>Peripheral Blood Smear Guide</h1>
+      <div class="guide-grid">
+        <article class="guide"><h2>Red blood cells (RBCs)</h2><p>Normally round, fairly uniform cells with central pallor. Assess size, shape, colour, and inclusions.</p></article>
+        <article class="guide"><h2>White blood cells (WBCs)</h2><p>Identify cells by nucleus shape, chromatin, cytoplasm, and granules. Common types include neutrophils, lymphocytes, monocytes, eosinophils, and basophils.</p></article>
+        <article class="guide"><h2>Platelets</h2><p>Small cell fragments involved in primary haemostasis. Review their estimated number, size, and clumping.</p></article>
+        <article class="guide"><h2>Smear quality</h2><p>A good wedge smear has a gradual feathered edge, a readable monolayer, and no major streaks or holes.</p></article>
+      </div>
+      <div class="notice">A blood film must be examined using your institution's validated staining and microscopy procedures. This guide is not a substitute for supervised practical training.</div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <h1>Quick Hematology Quiz</h1>
+      <div id="quizBox" class="quiz-box">
+        <p id="question" class="question"></p>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="nextQuestion" class="primary" disabled>Next question</button>
+        <p id="score" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>HemaLearn • Student learning project • Not for clinical decision-making</footer>
+  <script src="app.js"></script>
+</body>
+</html>
